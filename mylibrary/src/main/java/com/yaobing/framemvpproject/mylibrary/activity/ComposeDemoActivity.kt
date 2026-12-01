@@ -42,6 +42,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.yaobing.framemvpproject.mylibrary.R
+import com.yaobing.framemvpproject.mylibrary.activity.composeview.GithubRepoList
 import com.yaobing.framemvpproject.mylibrary.compose.component.IntentButton
 import com.yaobing.module_apt.Router
 import com.yaobing.module_middleware.BaseConstant
@@ -87,7 +88,7 @@ class ComposeDemoActivity : AppCompatActivity() {
     @Composable
     private fun ContentView() {
         val tabs = listOf("Tab 1", "Tab 2", "Tab 3", "Tab 4")
-        val pagerState = rememberPagerState(pageCount = { tabs.size }, initialPage = 0)
+        val pagerState = rememberPagerState(pageCount = { tabs.size }, initialPage = 1)
         val scope = rememberCoroutineScope()
         // 顶部介绍文字展示状态，默认只展示第一行
         var showIntro by remember { mutableStateOf(false) }
@@ -136,8 +137,12 @@ class ComposeDemoActivity : AppCompatActivity() {
                                 .fillMaxSize()
                                 .padding(16.dp)
                         ) { page ->
-                            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                                Text(text = "这传递出四点 是 ${tabs[page]} 的内容", style = MaterialTheme.typography.labelLarge)
+                            if (page == 0) {
+                                GithubRepoList()
+                            } else {
+                                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                                    Text(text = "这传递出四点 是 ${tabs[page]} 的内容", style = MaterialTheme.typography.labelLarge)
+                                }
                             }
                         }
                     }
